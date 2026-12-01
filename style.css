@@ -1,0 +1,750 @@
+
+/* =================================
+   ОСНОВНІ НАЛАШТУВАННЯ
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #170b2c,
+        #57164d,
+        #a32972,
+        #251044
+    );
+
+    background-size: 300% 300%;
+
+    animation: backgroundMove 12s ease infinite;
+}
+
+@keyframes backgroundMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+
+/* =================================
+   ПОЧАТКОВА ЗАСТАВКА
+================================= */
+
+.intro {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+
+    z-index: 100;
+
+    background: linear-gradient(
+        135deg,
+        #220c35,
+        #861c68,
+        #351044
+    );
+
+    transition: opacity 1s, visibility 1s;
+}
+
+.intro.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.intro h1 {
+    color: white;
+    font-size: 42px;
+
+    text-shadow: 0 0 25px #ff8acb;
+}
+
+.intro p {
+    color: #ffd5ed;
+    font-size: 18px;
+}
+
+.intro-heart {
+    font-size: 90px;
+
+    animation: pulse 1.5s infinite;
+
+    filter: drop-shadow(0 0 25px #ff4fa3);
+}
+
+#startButton {
+    padding: 16px 40px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: white;
+    color: #c02675;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 30px #ff7bc3;
+
+    transition: 0.3s;
+}
+
+#startButton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 50px #ff9bd1;
+}
+
+
+/* =================================
+   ОСНОВНИЙ ЕКРАН
+================================= */
+
+.main-content {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 1.5s;
+}
+
+.main-content.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.background-glow {
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    background: #ff278c;
+
+    filter: blur(150px);
+    opacity: 0.3;
+
+    border-radius: 50%;
+}
+
+
+/* =================================
+   ФОТОГРАФІЯ
+================================= */
+
+.photo-card {
+    position: absolute;
+
+    right: 8%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    text-align: center;
+
+    animation: photoAppear 2s ease;
+}
+
+.photo-frame {
+    width: 330px;
+    height: 420px;
+
+    padding: 8px;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #fff,
+        #ff65b4,
+        #a855f7
+    );
+
+    box-shadow:
+        0 0 30px #ff65b4,
+        0 0 80px rgba(255, 50, 160, 0.5);
+
+    animation: photoFloat 4s ease-in-out infinite;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 19px;
+}
+
+.photo-caption {
+    color: white;
+
+    margin-top: 20px;
+
+    font-size: 18px;
+
+    text-shadow: 0 0 15px #ff8acb;
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: translate(100px, -50%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0, -50%);
+    }
+}
+
+@keyframes photoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =================================
+   СЕРЦЕ
+================================= */
+
+.heart-container {
+    position: absolute;
+
+    left: 35%;
+    top: 42%;
+
+    transform: translate(-50%, -50%);
+}
+
+.heart {
+    width: 150px;
+    height: 150px;
+
+    background: #ff1744;
+
+    transform: rotate(-45deg);
+
+    position: relative;
+
+    animation: pulse 1.5s infinite;
+
+    box-shadow:
+        0 0 40px #ff1744,
+        0 0 90px #ff1744;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    background: #ff1744;
+
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -75px;
+}
+
+.heart::after {
+    left: 75px;
+}
+
+.heart span {
+    position: absolute;
+
+    top: 40px;
+    left: 47px;
+
+    transform: rotate(45deg);
+
+    font-size: 55px;
+
+    z-index: 5;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        scale: 1;
+    }
+
+    50% {
+        scale: 1.18;
+    }
+}
+
+
+/* =================================
+   ТЕКСТ
+================================= */
+
+.message {
+    position: absolute;
+
+    left: 8%;
+    bottom: 12%;
+
+    width: 40%;
+
+    text-align: center;
+
+    color: white;
+
+    animation: textAppear 2s ease;
+}
+
+.message h2 {
+    font-size: 32px;
+
+    margin-bottom: 15px;
+
+    text-shadow: 0 0 20px #ff83c6;
+}
+
+.message p {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.small-message {
+    margin-top: 15px;
+
+    color: #ffc6e4;
+}
+
+@keyframes textAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   МУЗИКА
+================================= */
+
+.music-button {
+    position: absolute;
+
+    bottom: 25px;
+    right: 25px;
+
+    padding: 12px 22px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+
+    border-radius: 30px;
+
+    color: white;
+
+    background: rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(10px);
+
+    cursor: pointer;
+}
+
+
+/* =================================
+   СЕРДЕЧКА ТА ПЕЛЮСТКИ
+================================= */
+
+.particle {
+    position: fixed;
+
+    bottom: -40px;
+
+    pointer-events: none;
+
+    z-index: 10;
+
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.petal {
+    position: fixed;
+
+    top: -40px;
+
+    width: 17px;
+    height: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #ffc0dc,
+        #ff267c
+    );
+
+    border-radius: 50% 50% 50% 0;
+
+    pointer-events: none;
+
+    z-index: 8;
+
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+/* =================================
+   МОБІЛЬНА ВЕРСІЯ
+================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    .main-content {
+        min-height: 100vh;
+        height: auto;
+
+        flex-direction: column;
+
+        padding: 35px 15px 85px;
+    }
+
+    .photo-card {
+        position: relative;
+
+        top: auto;
+        right: auto;
+
+        transform: none;
+
+        margin-top: 20px;
+    }
+
+    .photo-frame {
+        width: min(75vw, 270px);
+        height: 320px;
+    }
+
+    .heart-container {
+        position: relative;
+
+        left: auto;
+        top: auto;
+
+        transform: none;
+
+        margin: 85px 0 55px;
+    }
+
+    .heart {
+        width: 95px;
+        height: 95px;
+    }
+
+    .heart::before,
+    .heart::after {
+        width: 95px;
+        height: 95px;
+    }
+
+    .heart::before {
+        top: -47px;
+    }
+
+    .heart::after {
+        left: 47px;
+    }
+
+    .heart span {
+        top: 25px;
+        left: 29px;
+
+        font-size: 35px;
+    }
+
+    .message {
+        position: relative;
+
+        left: auto;
+        bottom: auto;
+
+        width: 95%;
+
+        margin-bottom: 30px;
+    }
+
+    .message h2 {
+        font-size: 26px;
+    }
+
+    .message p {
+        font-size: 16px;
+    }
+
+    .music-button {
+        position: fixed;
+
+        bottom: 15px;
+        right: 50%;
+
+        transform: translateX(50%);
+
+        white-space: nowrap;
+    }
+
+    .intro h1 {
+        font-size: 34px;
+    }
+}
+
+
+/* Зменшення анімацій за налаштуваннями пристрою */
+
+
+/* =====================================
+   МОБІЛЬНА ВЕРСІЯ — ПРІОРИТЕТ
+===================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .main-content {
+        width: 100%;
+        min-height: 100svh;
+        height: auto;
+
+        padding: 35px 16px 100px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+
+        gap: 25px;
+    }
+
+    /* Фотографія */
+
+    .photo-card {
+        position: relative;
+        top: auto;
+        right: auto;
+        left: auto;
+
+        transform: none;
+
+        width: 100%;
+        max-width: 290px;
+
+        margin: 10px auto 0;
+    }
+
+    .photo-frame {
+        width: 100%;
+        height: 350px;
+
+        padding: 6px;
+
+        border-radius: 24px;
+    }
+
+    .photo-frame img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+    }
+
+    .photo-caption {
+        font-size: 15px;
+        margin-top: 14px;
+    }
+
+    /* Серце */
+
+    .heart-container {
+        position: relative;
+
+        left: auto;
+        top: auto;
+
+        transform: none;
+
+        margin: 55px 0 45px;
+    }
+
+    .heart {
+        width: 90px;
+        height: 90px;
+    }
+
+    .heart::before,
+    .heart::after {
+        width: 90px;
+        height: 90px;
+    }
+
+    .heart::before {
+        top: -45px;
+    }
+
+    .heart::after {
+        left: 45px;
+    }
+
+    .heart span {
+        top: 23px;
+        left: 27px;
+
+        font-size: 34px;
+    }
+
+    /* Текст */
+
+    .message {
+        position: relative;
+
+        left: auto;
+        bottom: auto;
+
+        width: 100%;
+        max-width: 350px;
+
+        margin: 0 auto;
+
+        text-align: center;
+    }
+
+    .message h2 {
+        font-size: 27px;
+        margin-bottom: 15px;
+    }
+
+    .message p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    /* Музика */
+
+    .music-button {
+        position: fixed;
+
+        bottom: max(15px, env(safe-area-inset-bottom));
+
+        right: 50%;
+        transform: translateX(50%);
+
+        z-index: 50;
+
+        padding: 13px 24px;
+
+        white-space: nowrap;
+    }
+
+    /* Заставка */
+
+    .intro h1 {
+        font-size: 34px;
+    }
+
+    #startButton {
+        min-height: 50px;
+        padding: 15px 35px;
+    }
+}
+
+/* Маленькі смартфони */
+
+@media (max-width: 380px) {
+
+    .photo-frame {
+        height: 300px;
+    }
+
+    .message h2 {
+        font-size: 24px;
+    }
+
+    .heart-container {
+        margin-top: 45px;
+    }
+}
+
